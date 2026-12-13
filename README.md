@@ -50,10 +50,10 @@ The project follows a multi-step process:
 1.  **Bitcoin Data Fetching (`Financial_time_series.py`):**
     *   Fetches hourly BTC/USDT k-line data from Binance for a specified date range (default start: Jan 10, 2024, end: current time).
     *   Processes the data into a DataFrame with `ds` (datetime, UTC, localized to None) and `y` (closing price).
-    *   This script is intended to produce `basardık_aq.csv` (the `to_csv` line is commented out in the provided script but `data_preprocessing_(2).py` reads this file).
+    *   This script is intended to produce `btc_hourly_raw.csv` (the `to_csv` line is commented out in the provided script but `data_preprocessing_(2).py` reads this file).
 
 2.  **Data Preprocessing and Feature Engineering (`data_preprocessing_(2).py`):**
-    *   Loads the Bitcoin price data (`basardık_aq.csv`).
+    *   Loads the Bitcoin price data (`btc_hourly_raw.csv`).
     *   Fetches Google Trends data for "Bitcoin" (last 2 years, resampled to hourly).
     *   Fetches Bitcoin hash rate data (last 2 years, resampled to hourly).
     *   Merges these initial features with the Bitcoin price data.
@@ -125,7 +125,7 @@ The project follows a multi-step process:
         ```bash
         python Financial_time_series.py
         ```
-        *   This script will fetch Bitcoin data. You might need to uncomment the line `df.to_csv("basardık_aq.csv", index=False)` or modify the script to save the output if it's not already doing so in a way that `data_preprocessing_(2).py` can read it (i.e., as `basardık_aq.csv`).
+        *   This script will fetch Bitcoin data. You might need to uncomment the line `df.to_csv("btc_hourly_raw.csv", index=False)` or modify the script to save the output if it's not already doing so in a way that `data_preprocessing_(2).py` can read it (i.e., as `btc_hourly_raw.csv`).
         *   The `start_date` is fixed to January 10, 2024. `end_date` is `datetime.now()`. Adjust if needed.
 
     *   **Step 2: Preprocess Data and Engineer Features**
@@ -133,7 +133,7 @@ The project follows a multi-step process:
         ```bash
         python data_preprocessing_(2).py
         ```
-        *   This script reads `basardık_aq.csv` and the other financial CSVs.
+        *   This script reads `btc_hourly_raw.csv` and the other financial CSVs.
         *   It outputs `robust_all_ham_veri.csv`.
 
     *   **Step 3: Train Model and Predict**
@@ -179,7 +179,7 @@ The final script (`bitcoin_price_prediction_(1).py`) produces:
 ├── Financial_time_series.py # Fetches raw Bitcoin price data
 ├── data_preprocessing_(2).py # Preprocesses data, engineers features
 ├── bitcoin_price_prediction_(1).py # Trains model, predicts, and evaluates
-├── basardık_aq.csv # Output of Financial_time_series.py (if saved)
+├── btc_hourly_raw.csv # Output of Financial_time_series.py (if saved)
 ├── robust_all_ham_veri.csv # Output of data_preprocessing_(2).py
 ├── XAU_USD Geçmiş Verileri (1).csv # Gold data (example input)
 ├── ABD Dolar Endeksi Geçmiş Verileri.csv # DXY data (example input)

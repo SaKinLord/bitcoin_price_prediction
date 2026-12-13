@@ -49,19 +49,19 @@ def fetch_bitcoin_data_hourly(start_date, end_date):
 
     df = pd.concat(all_data, ignore_index=True)
     # Zaman dilimi bilgisi kaldırıldı
-    df["ds"] = pd.to_datetime(df["Open time"], unit="ms", utc=True).dt.tz_localize(None)  # <button class="citation-flag" data-index="7">
+    df["ds"] = pd.to_datetime(df["Open time"], unit="ms", utc=True).dt.tz_localize(None)
     df["y"] = df["Close"].astype(float)
     return df[["ds", "y"]]
 
 # UTC tarih aralığı (zaman dilimi belirtilmedi)
-start_date = datetime(2024, 1, 10, 0, 0, 0)  # 10 Ocak 2024 00:00:00 UTC <button class="citation-flag" data-index="3">
-end_date = datetime.now()      # 5 Mart 2025 00:00:00 UTC <button class="citation-flag" data-index="5">
+start_date = datetime(2024, 1, 10, 0, 0, 0)  # 10 Ocak 2024 00:00:00 UTC
+end_date = datetime.now()
 
 df = fetch_bitcoin_data_hourly(start_date, end_date)
 #df.drop(range(10033, 10209), inplace=True)
 if not df.empty:
     print(f"Çekilen veri aralığı: {df['ds'].min()} - {df['ds'].max()}")
-    #df.to_csv("basardık_aq.csv", index=False)
+    #df.to_csv("btc_hourly_raw.csv", index=False)
 else:
     print("Belirtilen tarih aralığında veri bulunamadı.")
 
